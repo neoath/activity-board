@@ -1,0 +1,49 @@
+# Nginx 路径隔离反代示例
+# 目标：
+#   1. 公网/同事可访问只读分享页 (/share, /api/public/*, 静态资源)
+#   2. 编辑端 (/ 与 /api/manage/*) 仅允许内网 IP 或 Basic Auth 访问
+
+server {
+    listen 80;
+    server_name board.example.com;
+
+    # 1) 放行静态资源与只读分享页
+    location ^~ /_next/static/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+    }
+
+    location ^~ /share {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location ^~ /api/public/ {
+        limit_except GET HEAD {
+            deny all;
+        }
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # 2) 保护管理接口 (/api/manage/*) 与编辑页 (/)
+    # 方式 A：限制仅公司内网 / VPN 网段访问（按需修改网段）
+    # 方式 B：启用 Basic Auth (htpasswd -c /etc/nginx/.htpasswd admin)
+    location / {
+        # allow 10.0.0.0/8;
+        # allow 192.168.0.0/16;
+        # deny all;
+
+        auth_basic "Activity Board Admin";
+        auth_basic_user_file /etc/nginx/.htpasswd;
+
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

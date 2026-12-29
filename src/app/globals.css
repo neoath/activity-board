@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f1f3f6;
+  --bg-surface-hover: #ebeff4;
+  --border-subtle: #e4e7ec;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --today-tint: rgba(37, 99, 235, 0.06);
+  --weekend-tint: rgba(148, 163, 184, 0.11);
+  --overload-red: #dc2626;
+  --overload-stripe: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.38) 0px,
+    rgba(255, 255, 255, 0.38) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  --baseline-bg: repeating-linear-gradient(
+    -45deg,
+    rgba(100, 116, 139, 0.08) 0px,
+    rgba(100, 116, 139, 0.08) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+.dark {
+  --bg-canvas: #0b0d11;
+  --bg-surface: #12151c;
+  --bg-surface-subtle: #181c25;
+  --bg-surface-hover: #1f2430;
+  --border-subtle: #232834;
+  --border-strong: #333b4d;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --today-tint: rgba(59, 130, 246, 0.1);
+  --weekend-tint: rgba(15, 23, 42, 0.55);
+  --overload-red: #ef4444;
+  --overload-stripe: repeating-linear-gradient(
+    -45deg,
+    rgba(0, 0, 0, 0.35) 0px,
+    rgba(0, 0, 0, 0.35) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  --baseline-bg: repeating-linear-gradient(
+    -45deg,
+    rgba(148, 163, 184, 0.12) 0px,
+    rgba(148, 163, 184, 0.12) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-inter), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+    "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.overload-hatch {
+  background-image: var(--overload-stripe);
+}
+
+.baseline-hatch {
+  background-image: var(--baseline-bg);
+}
+
+/* Custom ultra-thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}

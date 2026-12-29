@@ -1,0 +1,13 @@
+services:
+  activity-board:
+    build: .
+    container_name: activity-board
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_PATH=/app/data/activity-board.db
+      # 可选：设置后只读分享链接变为 /share/<SHARE_TOKEN>，不设则直接访问 /share
+      # - SHARE_TOKEN=change-me-to-a-random-token
+    volumes:
+      - ./data:/app/data

@@ -1,0 +1,21 @@
+# Caddy 路径隔离反代示例
+# 放行 /share、/api/public/* 与 /_next/static/*，保护 / 与 /api/manage/*
+
+board.example.com {
+    @public {
+        path /share /share/* /api/public/* /_next/static/* /favicon.ico
+    }
+
+    handle @public {
+        reverse_proxy 127.0.0.1:3000
+    }
+
+    handle {
+        # 方式 A：Basic Auth（用 `caddy hash-password` 生成哈希）
+        basic_auth {
+            admin $2a$14$REPLACE_WITH_CADDY_HASH_PASSWORD
+        }
+        # 方式 B：也可改为仅允许内网 IP (remote_ip private_ranges)
+        reverse_proxy 127.0.0.1:3000
+    }
+}
