@@ -57,7 +57,7 @@ export function WaterlineChart({
   } | null>(null);
   const [savingCap, setSavingCap] = useState(false);
 
-  const chartHeight = 136;
+  const chartHeight = 240;
 
   // Compute clean Y-axis maximum so waterline & peaks have clear headroom
   const yMax = useMemo(() => {
@@ -109,7 +109,7 @@ export function WaterlineChart({
     }
   };
 
-  const barWidth = Math.max(16, Math.min(36, Math.round(colWidth * 0.56)));
+  const barWidth = Math.max(18, Math.min(42, Math.round(colWidth * 0.62)));
 
   return (
     <div className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] select-none">
@@ -220,8 +220,8 @@ export function WaterlineChart({
       <div className="flex">
         {/* Sticky Left Y-Axis Scale & Legend */}
         <div
-          style={{ width: LEFT_COL_WIDTH, minWidth: LEFT_COL_WIDTH, height: chartHeight + 28 }}
-          className="sticky left-0 z-30 flex flex-col justify-between border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5"
+          style={{ width: LEFT_COL_WIDTH, minWidth: LEFT_COL_WIDTH, height: chartHeight + 36 }}
+          className="sticky left-0 z-30 flex flex-col justify-between border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-3"
         >
           <div className="space-y-1.5">
             <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
@@ -250,11 +250,11 @@ export function WaterlineChart({
         {/* Chart Columns */}
         <div
           className="relative flex"
-          style={{ height: chartHeight + 28 }}
+          style={{ height: chartHeight + 36 }}
         >
           {/* Horizontal Reference Gridlines */}
           <div
-            className="pointer-events-none absolute inset-x-0 top-[20px]"
+            className="pointer-events-none absolute inset-x-0 top-[26px]"
             style={{ height: chartHeight }}
           >
             {yTicks.map((tick) => {
@@ -317,7 +317,7 @@ export function WaterlineChart({
 
                 {/* Plotting Area */}
                 <div
-                  className="relative mx-auto mt-[20px] flex items-end justify-center"
+                  className="relative mx-auto mt-[26px] flex items-end justify-center"
                   style={{ height: chartHeight }}
                 >
                   {/* Per-day Stepped Capacity Waterline */}
@@ -552,7 +552,7 @@ export function WaterlineChart({
                   type="number"
                   min={0}
                   max={24}
-                  step={0.5}
+                  step="any"
                   value={popover.hours}
                   onChange={(e) =>
                     setPopover({ ...popover, hours: e.target.value })

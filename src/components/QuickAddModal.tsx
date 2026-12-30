@@ -131,7 +131,7 @@ export function QuickAddModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 p-4">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4 p-4">
           {/* 1. Title */}
           <div>
             <input
@@ -202,7 +202,7 @@ export function QuickAddModal({
                 type="number"
                 min={0.25}
                 max={500}
-                step={0.5}
+                step="any"
                 value={hours}
                 onChange={(e) => setHours(e.target.value)}
                 className="font-mono-num w-20 shrink-0 rounded-md border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] outline-none focus:border-blue-500"

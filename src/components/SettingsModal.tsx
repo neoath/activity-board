@@ -178,7 +178,7 @@ export function SettingsModal({
                   type="number"
                   min={0.5}
                   max={24}
-                  step={0.5}
+                  step="any"
                   value={dailyCap}
                   onChange={(e) => setDailyCap(e.target.value)}
                   className="font-mono-num w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] outline-none focus:border-blue-500"
